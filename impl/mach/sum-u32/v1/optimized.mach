@@ -1,0 +1,26 @@
+# sum four independent lanes before adding the tail
+# ---
+# values: borrowed array, read only
+# n:      element count
+# ret:    exact unsigned sum
+pub fun sum_u32(values: *u32, n: u64) u64 {
+    var a: u64 = 0;
+    var b: u64 = 0;
+    var c: u64 = 0;
+    var d: u64 = 0;
+    var i: u64 = 0;
+    for (n - i >= 4) {
+        a = a + values[i]::u64;
+        b = b + values[i + 1]::u64;
+        c = c + values[i + 2]::u64;
+        d = d + values[i + 3]::u64;
+        i = i + 4;
+    }
+
+    var total: u64 = (a + b) + (c + d);
+    for (i < n) {
+        total = total + values[i]::u64;
+        i     = i + 1;
+    }
+    ret total;
+}

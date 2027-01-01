@@ -8,4 +8,21 @@ PLI is a reference for investigating languages, not a single score. A claim shou
 - [Review and corrections](review.md)
 - [Planning interchange](plan.md)
 
-Start with one exact integer reduction and tiny correctness vectors. These are examples, not representative datasets or timing results. Next come more languages, independent verification, real dataset generators and frozen toolchain recipes. Only after runner qualification should we accept measurements. All measurement code, inputs, build recipes, environments, raw samples, analysis and evidence must be accessible without the website.
+## Reading the u32 examples
+
+The [layout](layout.md) shows a subset of the tree. Each of the [three v1 kernels](../README.md#unsigned-integer-kernels) has one shared `spec/<kernel>/v1/` directory. The `input` in each `kernel.json` workload is a JSON array of u32 values. `expected` is a single JSON integer in the u64 range. These are correctness cases, not representative datasets or timing results.
+
+To find a function, replace the hyphens in the kernel ID with underscores. For example, the files under `impl/<language>/count-nonzero-u32/v1/` each define `count_nonzero_u32`. Select one goal at a time. The interfaces are native to each language, not a shared binary ABI:
+
+| Language | Example signature |
+| --- | --- |
+| C | `uint64_t count_nonzero_u32(const uint32_t *values, size_t n)` |
+| mach | `pub fun count_nonzero_u32(values: *u32, n: u64) u64` |
+| Python | `def count_nonzero_u32(values: list[int]) -> int` |
+| Rust | `pub fn count_nonzero_u32(values: &[u32]) -> u64` |
+
+The input is borrowed and read only. `n` counts elements, not bytes. C and mach accept a null pointer only when `n` is zero. The strict C functions require 64-bit `size_t`. Rust files are ordinary edition 2021 modules with no FFI. Python covers the idiomatic goal only.
+
+## Measurement readiness
+
+Next come more languages, independent verification, real dataset generators and frozen toolchain recipes. Only after runner qualification should we accept measurements. All measurement code, inputs, build recipes, environments, raw samples, analysis and evidence must be accessible without the website.

@@ -1,0 +1,31 @@
+# unroll four consecutive tests, returning on the first match
+# ---
+# values: borrowed array, read only
+# n:      element count
+# ret:    first zero's index or n if absent
+pub fun linear_search_zero_u32(values: *u32, n: u64) u64 {
+    var i: u64 = 0;
+    for (n - i >= 4) {
+        if (values[i] == 0) {
+            ret i;
+        }
+        if (values[i + 1] == 0) {
+            ret i + 1;
+        }
+        if (values[i + 2] == 0) {
+            ret i + 2;
+        }
+        if (values[i + 3] == 0) {
+            ret i + 3;
+        }
+        i = i + 4;
+    }
+
+    for (i < n) {
+        if (values[i] == 0) {
+            ret i;
+        }
+        i = i + 1;
+    }
+    ret n;
+}

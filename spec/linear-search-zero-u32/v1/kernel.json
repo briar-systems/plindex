@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "name": "Linear search for zero",
+  "kind": "algorithm",
+  "categories": [
+    "search",
+    "integer"
+  ],
+  "summary": "Scan unsigned 32-bit values in order and return the first zero's index or the array length.",
+  "workloads": [
+    {
+      "id": "empty",
+      "input": [],
+      "expected": 0
+    },
+    {
+      "id": "singleton",
+      "input": [
+        0
+      ],
+      "expected": 0
+    },
+    {
+      "id": "first",
+      "input": [
+        0,
+        1,
+        2147483648,
+        4294967295
+      ],
+      "expected": 0
+    },
+    {
+      "id": "multiple",
+      "input": [
+        1,
+        4294967295,
+        0,
+        0,
+        1
+      ],
+      "expected": 2
+    },
+    {
+      "id": "last",
+      "input": [
+        2147483648,
+        1,
+        4294967295,
+        256,
+        0
+      ],
+      "expected": 4
+    },
+    {
+      "id": "absent",
+      "input": [
+        1,
+        256,
+        65536,
+        2147483648,
+        4294967295
+      ],
+      "expected": 5
+    }
+  ]
+}

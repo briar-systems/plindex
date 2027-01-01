@@ -1,0 +1,16 @@
+# count nonzero elements in input order
+# ---
+# values: borrowed array, read only
+# n:      element count
+# ret:    number of nonzero elements
+pub fun count_nonzero_u32(values: *u32, n: u64) u64 {
+    var count: u64 = 0;
+    var i:     u64 = 0;
+    for (i < n) {
+        if (values[i] != 0) {
+            count = count + 1;
+        }
+        i = i + 1;
+    }
+    ret count;
+}

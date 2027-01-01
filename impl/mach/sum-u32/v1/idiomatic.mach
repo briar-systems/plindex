@@ -1,0 +1,14 @@
+# sum the input using zero-initialized locals
+# ---
+# values: borrowed array, read only
+# n:      element count
+# ret:    exact unsigned sum
+pub fun sum_u32(values: *u32, n: u64) u64 {
+    var total: u64;
+    var i:     u64;
+    for (i < n) {
+        total = total + values[i]::u64;
+        i     = i + 1;
+    }
+    ret total;
+}

@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "name": "Rust",
+  "version": "2021",
+  "extension": "rs",
+  "claims": [
+    {
+      "feature": "fixed-width-integers",
+      "support": "native",
+      "note": "Primitive u32 and u64 occupy four and eight bytes respectively. For example, 1u32 has a fixed width, unlike the pointer-sized usize.",
+      "evidence": "https://doc.rust-lang.org/1.85.0/reference/type-layout.html#primitive-data-layout"
+    },
+    {
+      "feature": "arbitrary-precision-integers",
+      "support": "third-party",
+      "note": "The num-bigint crate provides BigUint and BigInt. For example, BigUint stores a variable-length vector of digits limited by available memory. This requires an external dependency.",
+      "evidence": "https://docs.rs/num-bigint/0.4.6/num_bigint/"
+    }
+  ]
+}

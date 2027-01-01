@@ -23,7 +23,7 @@ jobs:
       - uses: actions/checkout@v6
         with:
           repository: briar-systems/plindex-runner
-          ref: 7a63cc2acc29d08829f3e02890264743da06f06f
+          ref: 40410ba11d360b5326bbbca35c384d8cdcfb39dc
           path: runner
           persist-credentials: false
       - name: Install mach

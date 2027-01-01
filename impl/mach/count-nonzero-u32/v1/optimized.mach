@@ -1,0 +1,26 @@
+# count in four independent lanes, bounded in total by n
+# ---
+# values: borrowed array, read only
+# n:      element count, at most 2^32 - 1
+# ret:    number of nonzero elements
+pub fun count_nonzero_u32(values: *u32, n: u64) u64 {
+    var a: u32 = 0;
+    var b: u32 = 0;
+    var c: u32 = 0;
+    var d: u32 = 0;
+    var i: u64 = 0;
+    for (n - i >= 4) {
+        a = a + (values[i] != 0)::u32;
+        b = b + (values[i + 1] != 0)::u32;
+        c = c + (values[i + 2] != 0)::u32;
+        d = d + (values[i + 3] != 0)::u32;
+        i = i + 4;
+    }
+
+    var count: u32 = (a + b) + (c + d);
+    for (i < n) {
+        count = count + (values[i] != 0)::u32;
+        i     = i + 1;
+    }
+    ret count::u64;
+}

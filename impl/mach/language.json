@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "name": "mach",
+  "version": "8",
+  "extension": "mach",
+  "claims": [
+    {
+      "feature": "fixed-width-integers",
+      "support": "native",
+      "note": "The primitive unsigned types include u32 and u64. For example, 1u32 has a fixed 32-bit width. The pointer-sized usize is a library alias, not a primitive.",
+      "evidence": "https://github.com/briar-systems/mach/blob/v8.30.0/doc/language/types.md"
+    },
+    {
+      "feature": "arbitrary-precision-integers",
+      "support": "partial",
+      "note": "The standard library's std.math.bignum.nat.Nat represents unsigned values in caller-provided u32 limbs. The caller must supply enough space for every intermediate value. Storage does not grow automatically.",
+      "evidence": "https://github.com/briar-systems/mach-std/blob/v11.20.0/src/math/bignum/nat.mach"
+    }
+  ]
+}
