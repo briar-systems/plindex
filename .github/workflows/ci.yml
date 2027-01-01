@@ -39,5 +39,6 @@ jobs:
         working-directory: runner
         run: |
           mach dep pull .
+          mach build .
           mach run . -- discover ../data
           mach run . -- plan ../data/examples/plan.json ../data

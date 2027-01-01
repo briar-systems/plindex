@@ -14,6 +14,7 @@ To check a checkout, use [plindex-runner](https://github.com/briar-systems/plind
 
 ```sh
 mach dep pull .
+mach build .
 mach run . -- discover ../plindex
 mach run . -- plan ../plindex/examples/plan.json ../plindex
 ```
