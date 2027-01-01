@@ -32,4 +32,6 @@ Write `spec/<kernel>/v<version>/spec.md` for the rules and `kernel.json` for the
 
 ## Submit an implementation
 
-Place one self-contained function in `impl/<language>/<kernel>/v<version>/<goal>.<extension>`. The version must already have a shared spec. The filename selects exactly one [goal](methodology.md): `strict`, `idiomatic` or `optimized`. Use the extension from the language profile. No entry point, harness, timing code or setup scripts. Document any dependencies, flags, delegated work and optimization strategy with the function. Missing files are gaps in coverage, not failures or zero scores.
+Place one self-contained function in `impl/<language>/<kernel>/v<version>/<goal>.<extension>`. The version must already have a shared spec. The filename selects exactly one [goal](methodology.md): `strict`, `idiomatic` or `optimized`. Use the extension from the language profile. No entry point, harness, timing code or setup scripts. Missing files are gaps in coverage, not failures or zero scores.
+
+Kernel files contain code only. Omit comments, documentation comments and docstrings in every language. The source explorer displays these files verbatim. Keep the contract in `spec.md` and describe dependencies, flags, delegated work and optimization choices in the [implementation notes](index.md#implementation-notes).

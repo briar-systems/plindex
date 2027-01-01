@@ -23,6 +23,12 @@ To find a function, replace the hyphens in the kernel ID with underscores. For e
 
 The input is borrowed and read only. `n` counts elements, not bytes. C and mach accept a null pointer only when `n` is zero. The strict C functions require 64-bit `size_t`. Rust files are ordinary edition 2021 modules with no FFI. Python covers the idiomatic goal only.
 
+## Implementation notes
+
+The idiomatic Python sum uses `sum`. The nonzero count subtracts `list.count(0)` from the length. Both operations may run in native runtime code. The Python search uses `enumerate` and returns on the first match.
+
+The optimized C, mach and Rust reductions use four independent accumulators. Partial sums cannot exceed the final sum because the inputs are unsigned. The combined count fits in a u32 because the contract limits the array length to 2³² − 1. The optimized searches test four consecutive elements per loop and return as soon as a test finds zero.
+
 ## Measurement readiness
 
 Next come more languages, independent verification, real dataset generators and frozen toolchain recipes. Only after runner qualification should we accept measurements. All measurement code, inputs, build recipes, environments, raw samples, analysis and evidence must be accessible without the website.
