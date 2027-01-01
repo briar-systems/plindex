@@ -1,6 +1,6 @@
 # Plan v1
 
-`examples/plan.json` is one dry-run selection, not a build recipe or proof of eligibility. It is a flat JSON object with exactly these fields, each once. No commands or paths. The catalog validator checks membership and relationships. The runner checks the envelope and supported planning profile, not the existence of source files.
+`examples/plan.json` is one dry-run selection, not a build recipe or proof of eligibility. It is a flat JSON object with exactly these fields, each once. No commands or paths. The runner checks the planning profile and resolves the workload and source in the same checkout. A missing goal or a mismatched kernel version invalidates the plan.
 
 | Field | Value |
 | --- | --- |
