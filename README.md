@@ -4,7 +4,6 @@ This repository is data and source only. The directory tree is the index. There 
 
 - [`impl/`](impl/) groups profiles and standalone functions by language: [C](impl/c/language.json), [mach](impl/mach/language.json), [Python](impl/python/language.json) and [Rust](impl/rust/language.json).
 - [`spec/`](spec/) defines each versioned contract once, including its [correctness cases](spec/sum-u32/v1/kernel.json). These small inputs are not timing workloads.
-- [`examples/plan.json`](examples/plan.json) selects the [strict C function](impl/c/sum-u32/v1/strict.c) for the `edge` case. It contains no commands or paths.
 
 ## Unsigned integer kernels
 
@@ -28,7 +27,6 @@ To check a checkout, use [plindex-runner](https://github.com/briar-systems/plind
 mach dep pull .
 mach build .
 mach run . -- discover ../plindex
-mach run . -- plan ../plindex/examples/plan.json ../plindex
 ```
 
-The runner reads local files, checks relationships and resolves the plan. It does not fetch citations, compile submissions or prove that a function is correct. See the [project guide](doc/index.md) for how we review evidence.
+Discovery reads local files and checks relationships. It does not fetch citations, compile submissions or prove that a function is correct. Supply a separate [plan](doc/plan.md) to the runner to select a workload and source. See the [project guide](doc/index.md) for how we review evidence.
