@@ -5,6 +5,8 @@ This repository is data and source only. The directory tree is the index. There 
 - [`impl/`](impl/) groups profiles and standalone functions by language: [C](impl/c/language.json), [mach](impl/mach/language.json), [Python](impl/python/language.json) and [Rust](impl/rust/language.json).
 - [`spec/`](spec/) defines each versioned contract once, including its [correctness cases](spec/sum-u32/v1/kernel.json). These small inputs are not timing workloads.
 
+Compare [language features](doc/features.md) across all four profiles. Each answer gives a support level, an example or limitation and a primary source. Support levels describe how a feature works, not how many points it earns.
+
 ## Unsigned integer kernels
 
 All three v1 kernels take a read-only array of `u32` values and return one exact `u64` number.

@@ -15,6 +15,156 @@
       "support": "partial",
       "note": "The standard library's std.math.bignum.nat.Nat represents unsigned values in caller-provided u32 limbs. The caller must supply enough space for every intermediate value. Storage does not grow automatically.",
       "evidence": "https://github.com/briar-systems/mach-std/blob/v11.20.0/src/math/bignum/nat.mach"
+    },
+    {
+      "feature": "integer-overflow",
+      "support": "native",
+      "note": "Signed addition wraps at the operand width. For example, 127i8 + 1i8 yields -128. Widen an operand before adding to keep the larger result.",
+      "evidence": "https://github.com/briar-systems/mach/blob/v8.30.0/doc/language/comptime-control.md#L70-L77"
+    },
+    {
+      "feature": "static-type-checking",
+      "support": "native",
+      "note": "The compiler checks operations against their operand types. A generic body is checked separately for each instantiated type, not when unused.",
+      "evidence": "https://github.com/briar-systems/mach/blob/v8.30.0/doc/language/fun.md#L127-L180"
+    },
+    {
+      "feature": "local-type-inference",
+      "support": "unsupported",
+      "note": "A binding such as val n: u32 = 1 must declare its type. The literal takes its type from the binding, not the other way around.",
+      "evidence": "https://github.com/briar-systems/mach/blob/v8.30.0/doc/language/val-var.md#no-inference"
+    },
+    {
+      "feature": "generic-functions",
+      "support": "native",
+      "note": "A function such as identity[T](x: T) T takes explicit type arguments. The compiler specializes identity[i64](42) for i64. Type parameters have no declared constraints.",
+      "evidence": "https://github.com/briar-systems/mach/blob/v8.30.0/doc/language/fun.md#generic-type-parameters"
+    },
+    {
+      "feature": "records",
+      "support": "native",
+      "note": "A rec declares named fields, as in Point{x: 1, y: 2}. Assignment copies the record value. A pointer field still points to the same storage.",
+      "evidence": "https://github.com/briar-systems/mach/blob/v8.30.0/doc/language/rec.md"
+    },
+    {
+      "feature": "tagged-unions",
+      "support": "native",
+      "note": "A tag declares a discriminant type and cases with zero or one payload. Reply.value{42} selects the value case. A payload read requires a lexical guard.",
+      "evidence": "https://github.com/briar-systems/mach/blob/v8.30.0/doc/language/tag.md"
+    },
+    {
+      "feature": "first-class-functions",
+      "support": "native",
+      "note": "A fun(i64, i64) i64 variable can hold a function pointer such as add. It can be passed as an argument and called as op(2, 3).",
+      "evidence": "https://github.com/briar-systems/mach/blob/v8.30.0/doc/language/types.md#function-type"
+    },
+    {
+      "feature": "capturing-closures",
+      "support": "unsupported",
+      "note": "A fun() value is a function pointer without a captured environment. Callers must pass local state explicitly, for example through a context pointer.",
+      "evidence": "https://github.com/briar-systems/mach/blob/v8.30.0/doc/language/types.md#function-type"
+    },
+    {
+      "feature": "array-bounds-checks",
+      "support": "partial",
+      "note": "For a [4]u32 array, an invalid constant index is rejected at compile time. A variable index traps only with checks enabled. By default this requires a non-optimizing build and a target that can trap. Set checks = true to retain checks with optimization.",
+      "evidence": "https://github.com/briar-systems/mach/blob/v8.30.0/doc/language/types.md#array"
+    },
+    {
+      "feature": "raw-pointers",
+      "support": "native",
+      "note": "Given x of type u32, ?x takes its address as *u32 and @p reads through such a pointer. No unsafe block is required. A pointer carries no array length.",
+      "evidence": "https://github.com/briar-systems/mach/blob/v8.30.0/doc/language/types.md#pointer"
+    },
+    {
+      "feature": "explicit-deallocation",
+      "support": "standard-library",
+      "note": "For memory from allocate or zallocate, deallocate[T](a, p, count) takes the allocator, pointer and element count. The backend can report a release error.",
+      "evidence": "https://github.com/briar-systems/mach-std/blob/v11.20.0/doc/std/allocator.md#deallocate"
+    },
+    {
+      "feature": "automatic-reclamation",
+      "support": "unsupported",
+      "note": "There is no garbage collector. Losing the last pointer does not free an allocation. The programmer chooses when to release storage, for example in a fin block.",
+      "evidence": "https://github.com/briar-systems/mach/blob/v8.30.0/doc/guide/index.md"
+    },
+    {
+      "feature": "borrow-checking",
+      "support": "unsupported",
+      "note": "A pointer to a tag payload neither extends its lifetime nor prevents a change of active case. The programmer must keep the pointer valid.",
+      "evidence": "https://github.com/briar-systems/mach/blob/v8.30.0/doc/language/tag.md#L386-L392"
+    },
+    {
+      "feature": "scope-cleanup",
+      "support": "native",
+      "note": "fin blocks run in reverse declaration order on block exit. An early ret evaluates its result first, then runs pending cleanup. This does not promise cleanup after a trap.",
+      "evidence": "https://github.com/briar-systems/mach/blob/v8.30.0/doc/language/statements.md#L130-L178"
+    },
+    {
+      "feature": "recoverable-errors",
+      "support": "standard-library",
+      "note": "A callee can return res[T, E] with an ok value or an err payload. The caller can test sel r.err and handle or return the failure explicitly.",
+      "evidence": "https://github.com/briar-systems/mach-std/blob/v11.20.0/doc/std/types/result.md"
+    },
+    {
+      "feature": "pattern-matching",
+      "support": "partial",
+      "note": "An if (sel r.value) guard selects a tag case and allows access to r.value. It does not bind a new name or destructure nested fields in the test.",
+      "evidence": "https://github.com/briar-systems/mach/blob/v8.30.0/doc/language/tag.md"
+    },
+    {
+      "feature": "compile-time-evaluation",
+      "support": "unsupported",
+      "note": "Constant arithmetic and compiler intrinsics are available, but a call to a user function such as twice(3) is not a valid constant initializer for a module-level val.",
+      "evidence": "https://github.com/briar-systems/mach/blob/v8.30.0/doc/language/val-var.md#L84-L92"
+    },
+    {
+      "feature": "threads",
+      "support": "standard-library",
+      "note": "thread.spawn(f, ?t) starts a fun() entry point and thread.join(?t) waits for a joinable thread. Creation can report unsupported on targets without threads.",
+      "evidence": "https://github.com/briar-systems/mach-std/blob/v11.20.0/doc/std/sync/thread.md"
+    },
+    {
+      "feature": "mutexes",
+      "support": "standard-library",
+      "note": "mutex.lock(?m) acquires a Mutex and mutex.unlock(?m) releases it. Contention sleeps on targets with thread support and spins on targets without it.",
+      "evidence": "https://github.com/briar-systems/mach-std/blob/v11.20.0/doc/std/sync/mutex.md"
+    },
+    {
+      "feature": "async-await",
+      "support": "unsupported",
+      "note": "The function and expression grammar has no async function form or await expression. An asynchronous library operation does not add suspension syntax.",
+      "evidence": "https://github.com/briar-systems/mach/blob/v8.30.0/doc/language/grammar.md"
+    },
+    {
+      "feature": "dynamic-arrays",
+      "support": "standard-library",
+      "note": "Vector[T] stores elements in allocator-backed contiguous storage. push[T] appends a value and can report allocation failure. Growth invalidates pointers into the old storage.",
+      "evidence": "https://github.com/briar-systems/mach-std/blob/v11.20.0/doc/std/collections/vector.md"
+    },
+    {
+      "feature": "hash-maps",
+      "support": "standard-library",
+      "note": "Map[K, V] uses open addressing with the natural hash and equality of K. get returns opt[*V]. MapBy accepts custom hash and equality functions.",
+      "evidence": "https://github.com/briar-systems/mach-std/blob/v11.20.0/doc/std/collections/map.md"
+    },
+    {
+      "feature": "unicode-text",
+      "support": "standard-library",
+      "note": "utf8.decode(buf, len, ?cp) reads one code point and returns the bytes consumed. Invalid or empty input returns zero. A decoding error writes REPLACEMENT to cp.",
+      "evidence": "https://github.com/briar-systems/mach-std/blob/v11.20.0/doc/std/text/utf8.md"
+    },
+    {
+      "feature": "c-abi-calls",
+      "support": "native",
+      "note": "An ext fun declaration names a C ABI function resolved by the linker. Its parameter and result types must have a C representation and match the foreign definition.",
+      "evidence": "https://github.com/briar-systems/mach/blob/v8.30.0/doc/language/ext-fun.md"
+    },
+    {
+      "feature": "unit-testing",
+      "support": "native",
+      "note": "test name { ... } declares a test. mach test discovers tests in the selected artifact and its imported modules and links the chosen tests into a test binary.",
+      "evidence": "https://github.com/briar-systems/mach/blob/v8.30.0/doc/language/test.md"
     }
   ]
 }

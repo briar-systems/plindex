@@ -7,7 +7,7 @@
     {
       "feature": "fixed-width-integers",
       "support": "standard-library",
-      "note": "ctypes.c_uint32 provides 32-bit unsigned storage on builds with ctypes. Its value is a Python int, so ordinary arithmetic does not stay at that width.",
+      "note": "On builds with ctypes, x = ctypes.c_uint32(7) stores an unsigned 32-bit value. Arithmetic on x.value uses Python int, not 32-bit arithmetic.",
       "evidence": "https://docs.python.org/3.13/library/ctypes.html#ctypes.c_uint32"
     },
     {
@@ -15,6 +15,156 @@
       "support": "native",
       "note": "Built-in int grows as needed. For example, 2 ** 100 is exact. Available memory still limits the size of a result.",
       "evidence": "https://docs.python.org/3.13/library/stdtypes.html#numeric-types-int-float-complex"
+    },
+    {
+      "feature": "integer-overflow",
+      "support": "native",
+      "note": "Python int has no fixed positive maximum. In all build modes, (2**63 - 1) + 1 gives 2**63 without wrapping, subject to available memory.",
+      "evidence": "https://docs.python.org/3.13/reference/datamodel.html#numbers-integral"
+    },
+    {
+      "feature": "static-type-checking",
+      "support": "unsupported",
+      "note": "Python requires no static type check. An external checker can flag 1 + 'x', but Python raises TypeError only when that addition runs.",
+      "evidence": "https://docs.python.org/3.13/glossary.html#term-type-hint"
+    },
+    {
+      "feature": "local-type-inference",
+      "support": "unsupported",
+      "note": "A local x = 1 binds an int object without fixing a static type for x. Later x = 'a' is valid Python. Optional external checkers can infer types separately.",
+      "evidence": "https://docs.python.org/3.13/faq/general.html#what-is-python"
+    },
+    {
+      "feature": "generic-functions",
+      "support": "native",
+      "note": "def identity[T](x: T) -> T: return x declares T for static checkers. The function retains type parameter metadata but does not enforce T or dispatch by type at runtime.",
+      "evidence": "https://docs.python.org/3.13/reference/compound_stmts.html#generic-functions"
+    },
+    {
+      "feature": "records",
+      "support": "native",
+      "note": "A Point class can set self.x and self.y in __init__. After q = p, assigning q.x = 3 changes p.x too because both names refer to the same instance.",
+      "evidence": "https://docs.python.org/3.13/tutorial/classes.html#instance-objects"
+    },
+    {
+      "feature": "tagged-unions",
+      "support": "partial",
+      "note": "An Ok | Err annotation can combine TypedDict variants with kind: Literal['ok'] and a value or kind: Literal['err'] and a message. Only optional checkers enforce the pairing. Runtime values are plain dicts.",
+      "evidence": "https://docs.python.org/3.13/library/typing.html#typing.TypedDict"
+    },
+    {
+      "feature": "first-class-functions",
+      "support": "native",
+      "note": "key = lambda pair: pair[1] stores a function object. Passing it to pairs.sort(key=key) sorts by the second component.",
+      "evidence": "https://docs.python.org/3.13/tutorial/controlflow.html#lambda-expressions"
+    },
+    {
+      "feature": "capturing-closures",
+      "support": "native",
+      "note": "Returning lambda x: x + n keeps the enclosing function's local binding of n in a cell after the call ends. Closures sharing that cell see rebinding, not a snapshot.",
+      "evidence": "https://docs.python.org/3.13/reference/datamodel.html#function.__closure__"
+    },
+    {
+      "feature": "array-bounds-checks",
+      "support": "native",
+      "note": "For a list xs, xs[i] raises IndexError if i < -len(xs) or i >= len(xs). Negative indices count from the end. CPython keeps these checks under -O and -OO.",
+      "evidence": "https://docs.python.org/3.13/library/stdtypes.html#common-sequence-operations"
+    },
+    {
+      "feature": "raw-pointers",
+      "support": "standard-library",
+      "note": "With ctypes, p = pointer(c_int(7)) creates a typed pointer and p.contents dereferences it. NULL raises ValueError, but an invalid non-null address can crash Python.",
+      "evidence": "https://docs.python.org/3.13/library/ctypes.html#pointers"
+    },
+    {
+      "feature": "explicit-deallocation",
+      "support": "standard-library",
+      "note": "Where mmap is available, m = mmap.mmap(-1, 4096) creates an anonymous mapping. Calling m.close() releases the mapping while m is still bound. This does not free arbitrary Python objects.",
+      "evidence": "https://docs.python.org/3.13/library/mmap.html#mmap.mmap.close"
+    },
+    {
+      "feature": "automatic-reclamation",
+      "support": "native",
+      "note": "After xs = [], deleting the only binding can leave the list unreachable. CPython uses reference counting with optional cyclic GC. Python guarantees neither collection nor its timing, even for cycles.",
+      "evidence": "https://docs.python.org/3.13/reference/datamodel.html#objects-values-and-types"
+    },
+    {
+      "feature": "borrow-checking",
+      "support": "unsupported",
+      "note": "Returning a local list keeps it reachable through the caller's reference. Python preserves reachable objects at runtime rather than statically rejecting references that escape a scope.",
+      "evidence": "https://docs.python.org/3.13/reference/datamodel.html#objects-values-and-types"
+    },
+    {
+      "feature": "scope-cleanup",
+      "support": "native",
+      "note": "After successful entry, with cm: return 1 calls cm.__exit__ on return. An exceptional exit passes exception details to __exit__, which can suppress the exception by returning a truthy value.",
+      "evidence": "https://docs.python.org/3.13/reference/compound_stmts.html#the-with-statement"
+    },
+    {
+      "feature": "recoverable-errors",
+      "support": "native",
+      "note": "A callee can raise ValueError('bad input'). Control transfers to a matching handler such as except ValueError: in the caller rather than returning an error value.",
+      "evidence": "https://docs.python.org/3.13/tutorial/errors.html#handling-exceptions"
+    },
+    {
+      "feature": "pattern-matching",
+      "support": "native",
+      "note": "In a match statement, case ['point', x, y]: selects a three-element sequence starting with 'point' and binds the remaining elements to x and y.",
+      "evidence": "https://docs.python.org/3.13/reference/compound_stmts.html#sequence-patterns"
+    },
+    {
+      "feature": "compile-time-evaluation",
+      "support": "unsupported",
+      "note": "CPython 3.13.0 compiles the user function call in SIZE = size() to a runtime call, not a required translation-time constant. Folding literal expressions is separate.",
+      "evidence": "https://github.com/python/cpython/blob/v3.13.0/Python/compile.c#L6288-L6292"
+    },
+    {
+      "feature": "threads",
+      "support": "standard-library",
+      "note": "For t = threading.Thread(target=f), t.start() launches a thread in the same process and t.join() waits for it. CPython's default GIL serializes Python bytecode per interpreter. Free-threaded builds are experimental. Not available on WASI.",
+      "evidence": "https://docs.python.org/3.13/library/threading.html#introduction"
+    },
+    {
+      "feature": "mutexes",
+      "support": "standard-library",
+      "note": "For lock = threading.Lock(), acquire() blocks by default until it can lock. Any thread can release a locked lock. Releasing an unlocked lock raises RuntimeError.",
+      "evidence": "https://docs.python.org/3.13/library/threading.html#lock-objects"
+    },
+    {
+      "feature": "async-await",
+      "support": "native",
+      "note": "In async def read(): return await fetch(), await can suspend the coroutine until the awaitable completes. A scheduler such as the asyncio event loop is separate from the syntax.",
+      "evidence": "https://docs.python.org/3.13/reference/expressions.html#await-expression"
+    },
+    {
+      "feature": "dynamic-arrays",
+      "support": "native",
+      "note": "CPython implements list as a contiguous array of object references, not inline objects. xs.append(item) grows the array automatically as needed. Python does not require this layout.",
+      "evidence": "https://docs.python.org/3.13/faq/design.html#how-are-lists-implemented-in-cpython"
+    },
+    {
+      "feature": "hash-maps",
+      "support": "native",
+      "note": "CPython implements dict as a resizable hash table. Keys must be hashable. For a plain dict, d[key] returns the associated value or raises KeyError if the key is absent.",
+      "evidence": "https://docs.python.org/3.13/faq/design.html#how-are-dictionaries-implemented-in-cpython"
+    },
+    {
+      "feature": "unicode-text",
+      "support": "native",
+      "note": "b'\\xc3\\xa9'.decode('utf-8') converts two bytes to a str containing one Unicode code point, U+00E9. Invalid UTF-8 raises UnicodeDecodeError by default.",
+      "evidence": "https://docs.python.org/3.13/howto/unicode.html#the-string-type"
+    },
+    {
+      "feature": "c-abi-calls",
+      "support": "standard-library",
+      "note": "On Linux with glibc and ctypes, ctypes.CDLL('libc.so.6').abs(-3) uses the C calling convention. Match argtypes, restype and data layouts to the C declarations or risk a crash.",
+      "evidence": "https://docs.python.org/3.13/library/ctypes.html#ctypes.CDLL"
+    },
+    {
+      "feature": "unit-testing",
+      "support": "standard-library",
+      "note": "python -m unittest discover finds importable test*.py modules by default and runs test-prefixed methods such as test_sum on unittest.TestCase subclasses.",
+      "evidence": "https://docs.python.org/3.13/library/unittest.html#test-discovery"
     }
   ]
 }
