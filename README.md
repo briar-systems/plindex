@@ -2,9 +2,21 @@
 
 This repository is data and source only. The directory tree is the index. There is no registry to update and nothing to run here.
 
-- [`impl/`](impl/) groups profiles and standalone source files by language. Compare [C](impl/c/language.json) and [Python](impl/python/language.json), then inspect their implementations of [the same task](spec/sum-u32/v1/spec.md).
+- [`impl/`](impl/) groups profiles and standalone functions by language: [C](impl/c/language.json), [mach](impl/mach/language.json), [Python](impl/python/language.json) and [Rust](impl/rust/language.json).
 - [`spec/`](spec/) defines each versioned contract once, including its [correctness cases](spec/sum-u32/v1/kernel.json). These small inputs are not timing workloads.
 - [`examples/plan.json`](examples/plan.json) selects the [strict C function](impl/c/sum-u32/v1/strict.c) for the `edge` case. It contains no commands or paths.
+
+## Unsigned integer kernels
+
+All three v1 kernels take a read-only array of `u32` values and return one exact `u64` number.
+
+| Contract | Kind | Result |
+| --- | --- | --- |
+| [sum-u32](spec/sum-u32/v1/spec.md) | Task | Sum of all values |
+| [count-nonzero-u32](spec/count-nonzero-u32/v1/spec.md) | Task | Number of nonzero elements |
+| [linear-search-zero-u32](spec/linear-search-zero-u32/v1/spec.md) | Algorithm | First zero's index or the array length |
+
+Compare the [strict](impl/rust/linear-search-zero-u32/v1/strict.rs), [idiomatic](impl/rust/linear-search-zero-u32/v1/idiomatic.rs) and [optimized](impl/rust/linear-search-zero-u32/v1/optimized.rs) Rust searches. All scan forward and stop at the first match.
 
 ## Contribute
 
