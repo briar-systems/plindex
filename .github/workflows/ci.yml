@@ -35,10 +35,17 @@ jobs:
           curl -fsSL --retry 3 -o "$RUNNER_TEMP/install.sh" "https://raw.githubusercontent.com/briar-systems/mach/v$MACH_VERSION/dist/install.sh"
           sh "$RUNNER_TEMP/install.sh"
           echo "$MACH_INSTALL_DIR" >> "$GITHUB_PATH"
-      - name: Check the index and resolve the example plan
+      - name: Check the index and resolve a temporary plan
         working-directory: runner
         run: |
           mach dep pull .
           mach build .
           mach run . -- discover ../data
-          mach run . -- plan ../data/examples/plan.json ../data
+          cat > "$RUNNER_TEMP/plan.json" <<'JSON'
+          {
+            "schema": 1, "kernel": "sum-u32", "version": 1, "workload": "edge",
+            "language": "c", "goal": "strict", "target": "linux-x86_64",
+            "isa": "x86-64-v1", "threads": 1
+          }
+          JSON
+          mach run . -- plan "$RUNNER_TEMP/plan.json" ../data
