@@ -1,6 +1,6 @@
 # What a row means
 
-Language, dialect/version, compiler or runtime, release and build configuration are independent. Never attribute one compiler's result to a whole language. Feature definitions ask precise questions: fixed-width integers are not the same as arbitrary precision, and bounds checks by default differ from optional ones. Record support per version with authoritative references, a small example and caveats (platform, flags, implementation, maturity). Model native, standard library, third-party, partial, experimental, unsupported and unknown explicitly. No entry means unknown. Negative claims need evidence too.
+Language, dialect/version, compiler or runtime, release and build configuration are independent. Never attribute one compiler's result to a whole language. [Feature definitions](features.md) ask precise questions: fixed-width integers are not the same as arbitrary precision, and bounds checks by default differ from optional ones. Record support per version with authoritative references, a small example and caveats (platform, flags, implementation, maturity). Model native, standard library, third-party, partial, experimental, unsupported and unknown explicitly. No entry means unknown. Negative claims need evidence too.
 
 ## Kernels
 
