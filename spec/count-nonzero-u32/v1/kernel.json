@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "name": "Count nonzero unsigned integers",
+  "kind": "task",
+  "categories": [
+    "reduction",
+    "integer"
+  ],
+  "summary": "Count the nonzero elements of an unsigned 32-bit array.",
+  "workloads": [
+    {
+      "id": "empty",
+      "input": [],
+      "expected": 0
+    },
+    {
+      "id": "singleton",
+      "input": [
+        4294967295
+      ],
+      "expected": 1
+    },
+    {
+      "id": "all-zero",
+      "input": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "expected": 0
+    },
+    {
+      "id": "all-nonzero",
+      "input": [
+        1,
+        2147483648,
+        4294967295,
+        1
+      ],
+      "expected": 4
+    },
+    {
+      "id": "mixed",
+      "input": [
+        0,
+        4294967295,
+        0,
+        1,
+        2147483648
+      ],
+      "expected": 3
+    }
+  ]
+}
