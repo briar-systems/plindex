@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "name": "Python",
+  "version": "3.13",
+  "extension": "py",
+  "claims": [
+    {
+      "feature": "fixed-width-integers",
+      "support": "standard-library",
+      "note": "ctypes.c_uint32 provides 32-bit unsigned storage on builds with ctypes. Its value is a Python int, so ordinary arithmetic does not stay at that width.",
+      "evidence": "https://docs.python.org/3.13/library/ctypes.html#ctypes.c_uint32"
+    },
+    {
+      "feature": "arbitrary-precision-integers",
+      "support": "native",
+      "note": "Built-in int grows as needed. For example, 2 ** 100 is exact. Available memory still limits the size of a result.",
+      "evidence": "https://docs.python.org/3.13/library/stdtypes.html#numeric-types-int-float-complex"
+    }
+  ]
+}
