@@ -1,4 +1,3 @@
-/// Count in four independent lanes. Even the combined count fits in u32.
 pub fn count_nonzero_u32(values: &[u32]) -> u64 {
     let mut chunks = values.chunks_exact(4);
     let mut counts = [0u32; 4];

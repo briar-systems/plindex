@@ -3,7 +3,6 @@
 
 uint64_t count_nonzero_u32(const uint32_t *values, size_t n)
 {
-    /* Four independent counts each fit in 32 bits since n <= UINT32_MAX. */
     uint32_t a = 0, b = 0, c = 0, d = 0;
     while (n >= 4) {
         a += values[0] != 0;

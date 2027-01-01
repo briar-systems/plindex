@@ -1,4 +1,3 @@
-/// Count nonzero elements in input order.
 pub fn count_nonzero_u32(values: &[u32]) -> u64 {
     let n = values.len() as u64;
     let mut count = 0u64;

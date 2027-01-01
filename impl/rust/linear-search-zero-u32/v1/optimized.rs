@@ -1,4 +1,3 @@
-/// Unroll the forward scan four tests at a time, exiting on the first match.
 pub fn linear_search_zero_u32(values: &[u32]) -> u64 {
     let mut chunks = values.chunks_exact(4);
     let mut i = 0u64;
