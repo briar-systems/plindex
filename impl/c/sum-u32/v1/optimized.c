@@ -3,6 +3,7 @@
 
 uint64_t sum_u32(const uint32_t *values, size_t n)
 {
+    /* Four independent partial sums fit because all terms are nonnegative. */
     uint64_t a = 0, b = 0, c = 0, d = 0;
     while (n >= 4) {
         a += values[0];

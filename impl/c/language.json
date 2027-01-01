@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "name": "C",
+  "version": "C11",
+  "extension": "c",
+  "claims": [
+    {
+      "feature": "fixed-width-integers",
+      "support": "standard-library",
+      "note": "C11 draft N1570 section 7.20.1.1 defines uint32_t in <stdint.h> for exactly 32 bits without padding. Exact-width types are optional.",
+      "evidence": "https://www.open-std.org/jtc1/sc22/wg14/www/docs/n1570.pdf"
+    },
+    {
+      "feature": "arbitrary-precision-integers",
+      "support": "unsupported",
+      "note": "C11 integer types have finite ranges. For example, unsigned int arithmetic reduces modulo UINT_MAX + 1. This excludes external libraries. See N1570 sections 6.2.5 and 6.2.6.2.",
+      "evidence": "https://www.open-std.org/jtc1/sc22/wg14/www/docs/n1570.pdf"
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "name": "Sum of unsigned integers",
+  "kind": "task",
+  "categories": [
+    "reduction",
+    "integer"
+  ],
+  "summary": "Sum unsigned 32-bit values into an exact unsigned 64-bit result.",
+  "workloads": [
+    {
+      "id": "empty",
+      "input": [],
+      "expected": 0
+    },
+    {
+      "id": "singleton",
+      "input": [
+        4294967295
+      ],
+      "expected": 4294967295
+    },
+    {
+      "id": "carry",
+      "input": [
+        4294967295,
+        1
+      ],
+      "expected": 4294967296
+    },
+    {
+      "id": "edge",
+      "input": [
+        0,
+        4294967295,
+        1,
+        2147483648,
+        4294967295
+      ],
+      "expected": 10737418239
+    }
+  ]
+}
