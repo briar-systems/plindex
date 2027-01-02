@@ -23,7 +23,7 @@ jobs:
       - uses: actions/checkout@v6
         with:
           repository: briar-systems/plindex-runner
-          ref: 40410ba11d360b5326bbbca35c384d8cdcfb39dc
+          ref: 915add1a69fde21ede02759518a4a32d1395502e
           path: runner
           persist-credentials: false
       - name: Install mach
@@ -41,6 +41,7 @@ jobs:
           mach dep pull .
           mach build .
           mach run . -- discover ../data
+          mach run . -- facts ../data
           cat > "$RUNNER_TEMP/plan.json" <<'JSON'
           {
             "schema": 1, "kernel": "sum-u32", "version": 1, "workload": "edge",
