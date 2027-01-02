@@ -1,0 +1,80 @@
+{
+  "schema": 2,
+  "name": "Filter nonzero bytes",
+  "kind": "task",
+  "categories": [
+    "filter",
+    "integer"
+  ],
+  "summary": "Copy nonzero bytes in order to a caller-supplied buffer and return the number written.",
+  "signature": {
+    "input": "u8",
+    "output": "u8",
+    "result": "u64",
+    "capacity": "input-length",
+    "reset": "zero-before-batch"
+  },
+  "workloads": [
+    {
+      "id": "empty",
+      "input": [],
+      "expected": []
+    },
+    {
+      "id": "singleton",
+      "input": [
+        255
+      ],
+      "expected": [
+        255
+      ]
+    },
+    {
+      "id": "all-zero",
+      "input": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "expected": []
+    },
+    {
+      "id": "all-nonzero",
+      "input": [
+        1,
+        128,
+        255,
+        1
+      ],
+      "expected": [
+        1,
+        128,
+        255,
+        1
+      ]
+    },
+    {
+      "id": "mixed",
+      "input": [
+        0,
+        255,
+        0,
+        0,
+        1,
+        128,
+        0,
+        255,
+        127,
+        0
+      ],
+      "expected": [
+        255,
+        1,
+        128,
+        255,
+        127
+      ]
+    }
+  ]
+}

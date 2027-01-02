@@ -4,6 +4,7 @@ PLI is a reference for investigating languages. Every rank must be traceable to 
 
 - [Directory layout and contributions](layout.md)
 - [Language evidence and kernel identity](catalog.md)
+- [Typed language facts](features.md)
 - [Implementation goals and comparison rules](methodology.md)
 - [Metric scores, profiles and ranking eligibility](scoring.md)
 - [Review and corrections](review.md)
@@ -29,6 +30,8 @@ The input is borrowed and read only. `n` counts elements, not bytes. C and mach 
 The idiomatic Python sum uses `sum`. The nonzero count subtracts `list.count(0)` from the length. Both operations may run in native runtime code. The Python search uses `enumerate` and returns on the first match.
 
 The optimized C, mach and Rust reductions use four independent accumulators. Partial sums cannot exceed the final sum because the inputs are unsigned. The combined count fits in a u32 because the contract limits the array length to 2³² − 1. The optimized searches test four consecutive elements per loop and return as soon as a test finds zero.
+
+[filter-nonzero-u8](../spec/filter-nonzero-u8/v1/spec.md) adds a separate mutable output row. All three optimized functions handle four bytes at a time, emit retained bytes in order and finish with a scalar tail. None changes the suffix beyond the returned length.
 
 ## Measurement readiness
 

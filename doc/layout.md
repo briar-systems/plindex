@@ -22,13 +22,22 @@ Use stable [IDs and version numbers](plan.md). A version directory is `v` follow
 
 ## Add a language
 
-Create `impl/<language>/language.json`. Follow the [C profile](../impl/c/language.json). Schema 1 has five fields: `schema` (integer `1`), `name`, `version` (the language edition, not a compiler build), `extension` (without the dot), and `claims`. The profile says nothing about kernels.
+Create `impl/<language>/language.json`. Follow the [C profile](../impl/c/language.json). Schema 2 has five fields: `schema` (integer `2`), `name`, `version`, `extension` (without the dot) and `facts`. The profile says nothing about kernels.
 
-Give each claim a unique `feature` ID, `support` level, explanatory `note` and primary HTTPS `evidence` URL. Use the same ID for the same question across languages. For example, `fixed-width-integers` asks about exact-width storage, not whether arithmetic can grow beyond a fixed width. Record exceptions and platform limits. A missing claim means unknown. See [language evidence](catalog.md).
+Key each answer by a shared [question ID](features.md). Include a typed `value` and primary HTTPS `evidence` URL. Omit unknown or inapplicable answers. A boolean `false` is a sourced negative, not missing data.
 
 ## Add a kernel or version
 
-Write `spec/<kernel>/v<version>/spec.md` for the rules and `kernel.json` for the data. Follow [sum-u32 v1](../spec/sum-u32/v1/). Schema 1 contains `schema`, `name`, `kind` (`algorithm` or `task`), `categories` (distinct IDs), `summary` and `workloads`. Each workload has a unique `id`, `input` and independent `expected` result. Document representations and the verification method in the spec. Changes that affect comparability require a new version.
+Write `spec/<kernel>/v<version>/spec.md` for the rules and `kernel.json` for the data. Follow [sum-u32 v1](../spec/sum-u32/v1/). Schema 2 contains `schema`, `name`, `kind` (`algorithm` or `task`), `categories` (distinct IDs), `summary`, `signature` and `workloads`. Each workload has a unique `id`, `input` and independent `expected` result. Document representations and the verification method in the spec. Changes that affect comparability require a new version.
+
+`signature` describes one call, not a foreign ABI. The caller lends a contiguous, immutable `input` row for the duration of the call and receives an exact `result`. Any `output` is a separate, caller-owned mutable row valid for that call. The caller allocates, initializes and checks storage outside kernel timing. No submission may retain a row or allocate scratch space in these shapes.
+
+| input | output | result | capacity | reset | fixture `expected` |
+| --- | --- | --- | --- | --- | --- |
+| `u32` | `none` | `u64` | `none` | `none` | scalar result |
+| `u8` | `u8` | `u64` | `input-length` | `zero-before-batch` | retained bytes, whose length is the result |
+
+The [byte filter](../spec/filter-nonzero-u8/v1/) also requires an unchanged output suffix. A new task still needs an independent oracle. Only a new call shape should require extending language support.
 
 ## Submit an implementation
 
