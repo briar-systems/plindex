@@ -1,0 +1,37 @@
+pub fun filter_nonzero_u8(values: *u8, n: u64, out: *u8) u64 {
+    var written: u64 = 0;
+    var i:       u64 = 0;
+    for (n - i >= 4) {
+        val a: u8 = values[i];
+        val b: u8 = values[i + 1];
+        val c: u8 = values[i + 2];
+        val d: u8 = values[i + 3];
+        if (a != 0) {
+            out[written] = a;
+            written = written + 1;
+        }
+        if (b != 0) {
+            out[written] = b;
+            written = written + 1;
+        }
+        if (c != 0) {
+            out[written] = c;
+            written = written + 1;
+        }
+        if (d != 0) {
+            out[written] = d;
+            written = written + 1;
+        }
+        i = i + 4;
+    }
+
+    for (i < n) {
+        val value: u8 = values[i];
+        if (value != 0) {
+            out[written] = value;
+            written = written + 1;
+        }
+        i = i + 1;
+    }
+    ret written;
+}

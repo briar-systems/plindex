@@ -1,0 +1,14 @@
+pub fun filter_nonzero_u8(values: *u8, n: u64, out: *u8) u64 {
+    var written: u64 = 0;
+    var i:       u64 = 0;
+    for (i < n) {
+        val value: u8 = values[i];
+        i = i + 1;
+        if (value == 0) {
+            cnt;
+        }
+        out[written] = value;
+        written = written + 1;
+    }
+    ret written;
+}

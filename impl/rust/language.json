@@ -1,170 +1,208 @@
 {
-  "schema": 1,
+  "schema": 2,
   "name": "Rust",
   "version": "2021",
   "extension": "rs",
-  "claims": [
-    {
-      "feature": "fixed-width-integers",
-      "support": "native",
-      "note": "In Rust 1.85.0, u32 occupies exactly four bytes (32 bits). The sum 1u32 + 2u32 also has type u32 without widening.",
+  "facts": {
+    "primitive_type_count": {
+      "value": 14,
+      "evidence": "https://doc.rust-lang.org/1.85.0/reference/types/numeric.html"
+    },
+    "primitive_integer_type_count": {
+      "value": 12,
+      "evidence": "https://doc.rust-lang.org/1.85.0/reference/types/numeric.html"
+    },
+    "primitive_float_type_count": {
+      "value": 2,
+      "evidence": "https://doc.rust-lang.org/1.85.0/reference/types/numeric.html"
+    },
+    "fixed_width_integer_count": {
+      "value": 10,
+      "evidence": "https://doc.rust-lang.org/1.85.0/reference/types/numeric.html"
+    },
+    "widest_fixed_integer_bits": {
+      "value": 128,
+      "evidence": "https://doc.rust-lang.org/1.85.0/reference/types/numeric.html"
+    },
+    "fixed_width_integers": {
+      "value": "primitive",
       "evidence": "https://doc.rust-lang.org/1.85.0/reference/type-layout.html#primitive-data-layout"
     },
-    {
-      "feature": "arbitrary-precision-integers",
-      "support": "third-party",
-      "note": "The num-bigint 0.4.6 crate provides BigUint and signed BigInt. For example, BigUint::from(2u32).pow(256) grows its digit storage automatically, limited by available memory.",
+    "arbitrary_precision_integers": {
+      "value": "external_growing",
       "evidence": "https://docs.rs/num-bigint/0.4.6/num_bigint/"
     },
-    {
-      "feature": "integer-overflow",
-      "support": "native",
-      "note": "For runtime x equal to i32::MAX, x + 1 panics with overflow checks and wraps to i32::MIN without them. Cargo 1.85.0 enables checks by default in dev and disables them in release.",
-      "evidence": "https://doc.rust-lang.org/1.85.0/reference/behavior-not-considered-unsafe.html#integer-overflow"
+    "integer_overflow": {
+      "value": "panic",
+      "evidence": "https://doc.rust-lang.org/1.85.0/book/ch03-02-data-types.html#integer-overflow"
     },
-    {
-      "feature": "static-type-checking",
-      "support": "native",
-      "note": "Rust checks types before execution. For example, fn f() -> i32 { true } fails to compile because the body returns bool.",
+    "integer_overflow_release": {
+      "value": "wrap",
+      "evidence": "https://doc.rust-lang.org/1.85.0/book/ch03-02-data-types.html#integer-overflow"
+    },
+    "static_type_checking": {
+      "value": "rejection",
       "evidence": "https://doc.rust-lang.org/1.85.0/book/ch03-03-how-functions-work.html#functions-with-return-values"
     },
-    {
-      "feature": "local-type-inference",
-      "support": "native",
-      "note": "In let n = 3u16, the initializer gives n the static type u16. Ambiguous calls such as \"3\".parse() need more context or an annotation.",
+    "local_type_inference": {
+      "value": true,
       "evidence": "https://doc.rust-lang.org/1.85.0/book/ch03-02-data-types.html"
     },
-    {
-      "feature": "generic-functions",
-      "support": "native",
-      "note": "In fn id<T>(x: T) -> T { x }, one type parameter links the argument and result. The compiler checks the body against the declared bounds on T.",
+    "generic_functions": {
+      "value": "against_bounds",
       "evidence": "https://doc.rust-lang.org/1.85.0/book/ch10-01-syntax.html#in-function-definitions"
     },
-    {
-      "feature": "records",
-      "support": "native",
-      "note": "struct User { name: String } defines a named field. Assignment moves the value rather than creating an alias. Structs that implement Copy are copied instead.",
-      "evidence": "https://doc.rust-lang.org/1.85.0/book/ch05-01-defining-structs.html"
+    "records": {
+      "value": "move",
+      "evidence": "https://doc.rust-lang.org/1.85.0/book/ch04-01-what-is-ownership.html#variables-and-data-interacting-with-move"
     },
-    {
-      "feature": "tagged-unions",
-      "support": "native",
-      "note": "enum Item { Count(u32), Text(String) } fixes the set of variants. Rust ties each payload to its variant and manages the discriminant, which need not occupy a separate field.",
+    "tagged_unions": {
+      "value": "language_variants",
       "evidence": "https://doc.rust-lang.org/1.85.0/reference/items/enumerations.html#discriminants"
     },
-    {
-      "feature": "first-class-functions",
-      "support": "native",
-      "note": "A variable of type fn(i32) -> i32 can store a function pointer and pass it to fn apply(f: fn(i32) -> i32) -> i32 { f(2) }. The pointer carries no captures.",
+    "first_class_functions": {
+      "value": true,
       "evidence": "https://doc.rust-lang.org/1.85.0/reference/types/function-pointer.html"
     },
-    {
-      "feature": "capturing-closures",
-      "support": "native",
-      "note": "The closure || s.len() can borrow a local String without a context argument. The borrow must remain valid through use. A move closure captures by value but does not extend borrowed lifetimes.",
+    "capturing_closures": {
+      "value": "borrow_or_value",
       "evidence": "https://doc.rust-lang.org/1.85.0/book/ch13-01-closures.html#capturing-references-or-moving-ownership"
     },
-    {
-      "feature": "array-bounds-checks",
-      "support": "native",
-      "note": "For a three-element array a and runtime index i, a[i] panics if i is 3 or greater in both debug and release builds. Constant indices can be checked at compile time.",
-      "evidence": "https://doc.rust-lang.org/1.85.0/reference/expressions/array-expr.html#array-and-slice-indexing-expressions"
+    "automatic_reclamation": {
+      "value": "owner_drop",
+      "evidence": "https://doc.rust-lang.org/1.85.0/book/ch04-01-what-is-ownership.html"
     },
-    {
-      "feature": "raw-pointers",
-      "support": "native",
-      "note": "A *const i32 can hold a typed address. Reading it with unsafe { *p } requires the caller to ensure validity and alignment. The pointer does not keep the value alive.",
-      "evidence": "https://doc.rust-lang.org/1.85.0/reference/types/pointer.html#raw-pointers-const-and-mut"
+    "garbage_collection": {
+      "value": false,
+      "evidence": "https://doc.rust-lang.org/1.85.0/book/ch04-01-what-is-ownership.html"
     },
-    {
-      "feature": "explicit-deallocation",
-      "support": "standard-library",
-      "note": "unsafe { std::alloc::dealloc(p, layout) } explicitly frees a live block from std::alloc::alloc before scope exit. The pointer and layout must match the allocation.",
-      "evidence": "https://doc.rust-lang.org/1.85.0/std/alloc/fn.dealloc.html"
+    "gc_mechanism": {
+      "value": "none",
+      "evidence": "https://doc.rust-lang.org/1.85.0/book/ch04-01-what-is-ownership.html"
     },
-    {
-      "feature": "automatic-reclamation",
-      "support": "native",
-      "note": "Rust automatically drops an owned String when its owner leaves scope, freeing its heap buffer. Moving the value transfers cleanup to the new owner. Strong Rc cycles can leak.",
-      "evidence": "https://doc.rust-lang.org/1.85.0/book/ch04-01-what-is-ownership.html#memory-and-allocation"
-    },
-    {
-      "feature": "borrow-checking",
-      "support": "native",
-      "note": "The borrow checker rejects using &x after the inner block owning x has ended. It checks lifetimes at compile time rather than keeping x alive at runtime.",
+    "borrow_checker": {
+      "value": true,
       "evidence": "https://doc.rust-lang.org/1.85.0/book/ch10-03-lifetime-syntax.html#the-borrow-checker"
     },
-    {
-      "feature": "scope-cleanup",
-      "support": "native",
-      "note": "A local guard implementing Drop runs its cleanup when control leaves its block, including early return and panic unwinding. Aborting the process skips this cleanup.",
+    "explicit_lifetimes": {
+      "value": true,
+      "evidence": "https://doc.rust-lang.org/1.85.0/book/ch10-03-lifetime-syntax.html#lifetime-annotations-in-function-signatures"
+    },
+    "array_bounds_checks": {
+      "value": "panic",
+      "evidence": "https://doc.rust-lang.org/1.85.0/reference/expressions/array-expr.html#array-and-slice-indexing-expressions"
+    },
+    "array_bounds_checks_release": {
+      "value": "panic",
+      "evidence": "https://doc.rust-lang.org/1.85.0/reference/expressions/array-expr.html#array-and-slice-indexing-expressions"
+    },
+    "raw_pointers": {
+      "value": "unsafe_context",
+      "evidence": "https://doc.rust-lang.org/1.85.0/reference/types/pointer.html#raw-pointers-const-and-mut"
+    },
+    "explicit_deallocation": {
+      "value": "unsafe_pointer_and_layout",
+      "evidence": "https://doc.rust-lang.org/1.85.0/std/alloc/fn.dealloc.html"
+    },
+    "scope_cleanup": {
+      "value": "drop_guard",
       "evidence": "https://doc.rust-lang.org/1.85.0/reference/destructors.html#drop-scopes"
     },
-    {
-      "feature": "recoverable-errors",
-      "support": "standard-library",
-      "note": "A function returning Result<u32, E> can return Ok(3) or Err(e). The caller can match the returned value or propagate the error with ? in a compatible function.",
-      "evidence": "https://doc.rust-lang.org/1.85.0/std/result/index.html"
+    "recoverable_errors": {
+      "value": "result",
+      "evidence": "https://doc.rust-lang.org/1.85.0/std/fs/struct.File.html#method.open"
     },
-    {
-      "feature": "pattern-matching",
-      "support": "native",
-      "note": "In match pair { Some((x, y)) => x + y, None => 0 }, the first arm checks the variant and binds both tuple fields. The arms must cover every case.",
+    "result_propagation": {
+      "value": "propagation_operator",
+      "evidence": "https://doc.rust-lang.org/1.85.0/std/result/index.html#the-question-mark-operator-"
+    },
+    "exceptions": {
+      "value": false,
+      "evidence": "https://doc.rust-lang.org/1.85.0/book/ch09-00-error-handling.html"
+    },
+    "pattern_matching": {
+      "value": "binding_pattern",
       "evidence": "https://doc.rust-lang.org/1.85.0/reference/expressions/match-expr.html"
     },
-    {
-      "feature": "compile-time-evaluation",
-      "support": "native",
-      "note": "Given const fn twice(n: u32) -> u32 { n * 2 }, the initializer in const N: u32 = twice(3) must run at compile time. Ordinary calls need not do so.",
+    "compile_time_evaluation": {
+      "value": true,
       "evidence": "https://doc.rust-lang.org/1.85.0/reference/const_eval.html#const-functions"
     },
-    {
-      "feature": "threads",
-      "support": "standard-library",
-      "note": "On targets with native thread support, std::thread::spawn(|| 42).join() starts an OS thread in the same process and waits for its result. Parallel execution depends on scheduling and available cores.",
+    "compile_time_metaprogramming": {
+      "value": true,
+      "evidence": "https://doc.rust-lang.org/1.85.0/reference/macros.html"
+    },
+    "macro_system": {
+      "value": "declarative_and_procedural",
+      "evidence": "https://doc.rust-lang.org/1.85.0/reference/macros.html"
+    },
+    "conditional_compilation": {
+      "value": true,
+      "evidence": "https://doc.rust-lang.org/1.85.0/reference/conditional-compilation.html"
+    },
+    "compile_time_parameters": {
+      "value": true,
+      "evidence": "https://doc.rust-lang.org/1.85.0/reference/items/generics.html#const-generics"
+    },
+    "compile_time_diagnostics": {
+      "value": true,
+      "evidence": "https://doc.rust-lang.org/1.85.0/std/macro.compile_error.html"
+    },
+    "compile_time_size_of": {
+      "value": true,
+      "evidence": "https://doc.rust-lang.org/1.85.0/std/mem/fn.size_of.html"
+    },
+    "compile_time_alignment": {
+      "value": true,
+      "evidence": "https://doc.rust-lang.org/1.85.0/std/mem/fn.align_of.html"
+    },
+    "compile_time_field_iteration": {
+      "value": "derive_syntax",
+      "evidence": "https://doc.rust-lang.org/1.85.0/reference/procedural-macros.html#derive-macros"
+    },
+    "threads": {
+      "value": "standard_library",
       "evidence": "https://doc.rust-lang.org/1.85.0/std/thread/index.html"
     },
-    {
-      "feature": "mutexes",
-      "support": "standard-library",
-      "note": "For a shared std::sync::Mutex<u32>, m.lock() blocks until it acquires exclusive access and reports poisoning through Result. Dropping the guard unlocks the mutex.",
+    "thread_execution": {
+      "value": "native_threads",
+      "evidence": "https://doc.rust-lang.org/1.85.0/std/thread/index.html"
+    },
+    "mutexes": {
+      "value": "guard_drop",
       "evidence": "https://doc.rust-lang.org/1.85.0/std/sync/struct.Mutex.html"
     },
-    {
-      "feature": "async-await",
-      "support": "native",
-      "note": "Inside an async fn, read().await suspends the enclosing future if the read is pending. An executor must poll the future again. The syntax supplies no scheduler.",
+    "async_await": {
+      "value": true,
       "evidence": "https://doc.rust-lang.org/1.85.0/reference/expressions/await-expr.html"
     },
-    {
-      "feature": "dynamic-arrays",
-      "support": "standard-library",
-      "note": "Vec<u32> stores the integers contiguously, not references to them. v.push(7) appends a value and automatically reallocates the buffer when full.",
+    "dynamic_arrays": {
+      "value": "inline_elements",
       "evidence": "https://doc.rust-lang.org/1.85.0/std/vec/struct.Vec.html#capacity-and-reallocation"
     },
-    {
-      "feature": "hash-maps",
-      "support": "standard-library",
-      "note": "std::collections::HashMap uses a hash table. Keys must implement Eq and Hash, and equal keys must hash alike. map.get(&key) returns Some(&value) or None if absent.",
+    "hash_maps": {
+      "value": "standard_library",
       "evidence": "https://doc.rust-lang.org/1.85.0/std/collections/struct.HashMap.html"
     },
-    {
-      "feature": "unicode-text",
-      "support": "standard-library",
-      "note": "std::str::from_utf8(bytes) returns a string slice or a Utf8Error for invalid bytes. On valid text, \"é\".chars() yields one Unicode scalar value despite its two UTF-8 bytes.",
-      "evidence": "https://doc.rust-lang.org/1.85.0/std/primitive.str.html#method.chars"
+    "missing_hash_key": {
+      "value": "empty_option",
+      "evidence": "https://doc.rust-lang.org/1.85.0/std/collections/struct.HashMap.html"
     },
-    {
-      "feature": "c-abi-calls",
-      "support": "native",
-      "note": "In edition 2021, an extern \"C\" block can declare abs for the platform C ABI. Match the linked function's signature and data layout. Calling an unqualified declaration requires unsafe, as in unsafe { abs(-3) }.",
+    "unicode_text": {
+      "value": "validated_slice",
+      "evidence": "https://doc.rust-lang.org/1.85.0/std/str/fn.from_utf8.html"
+    },
+    "invalid_utf8": {
+      "value": "error_result",
+      "evidence": "https://doc.rust-lang.org/1.85.0/std/str/fn.from_utf8.html"
+    },
+    "c_abi_calls": {
+      "value": "unsafe_call",
       "evidence": "https://doc.rust-lang.org/1.85.0/reference/items/external-blocks.html"
     },
-    {
-      "feature": "unit-testing",
-      "support": "native",
-      "note": "With Rust 1.85.0, cargo test builds and runs a harness that discovers functions such as #[test] fn sum() { assert_eq!(1 + 2, 3) }. Test functions must be free, non-generic and take no arguments.",
+    "unit_testing": {
+      "value": "test_attribute",
       "evidence": "https://doc.rust-lang.org/1.85.0/reference/attributes/testing.html#the-test-attribute"
     }
-  ]
+  }
 }

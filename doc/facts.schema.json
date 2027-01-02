@@ -1,0 +1,956 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Language facts",
+  "description": "Optional answers for the declared edition. Use hosted C11 (N1570), mach 8.30.0 with std 11.20.0, CPython 3.13.0 with the GIL and Rust 2021 with stable Rust 1.85.0. For target-dependent implementation questions use x86-64 Linux with glibc. C answers describe standard guarantees, not compiler extensions.",
+  "type": "object",
+  "additionalProperties": false,
+  "$defs": {
+    "fact": {
+      "type": "object",
+      "required": [
+        "value",
+        "evidence"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "value": {},
+        "evidence": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://[^/?#\\s]+(?:[/?#][^\\s]*)?$"
+        }
+      }
+    }
+  },
+  "properties": {
+    "primitive_type_count": {
+      "title": "Primitive integer and real float types",
+      "description": "Sum of primitive_integer_type_count and primitive_float_type_count. This is a numeric subset, not a count of all built-ins.",
+      "type": "object",
+      "properties": {
+        "value": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2147483647
+        }
+      },
+      "allOf": [
+        {
+          "$ref": "#/$defs/fact"
+        }
+      ]
+    },
+    "primitive_integer_type_count": {
+      "title": "Primitive integer types",
+      "description": "Count distinct built-in signed and unsigned integer types including arbitrary precision and pointer-sized integers. Include signed and unsigned char but exclude plain char, truth types, aliases, wrappers, vectors and extensions.",
+      "type": "object",
+      "properties": {
+        "value": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2147483647
+        }
+      },
+      "allOf": [
+        {
+          "$ref": "#/$defs/fact"
+        }
+      ]
+    },
+    "primitive_float_type_count": {
+      "title": "Primitive real floating types",
+      "description": "Count distinct built-in real floating types, even when representations coincide. Exclude aliases, complex numbers, vectors and extensions.",
+      "type": "object",
+      "properties": {
+        "value": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2147483647
+        }
+      },
+      "allOf": [
+        {
+          "$ref": "#/$defs/fact"
+        }
+      ]
+    },
+    "fixed_width_integer_count": {
+      "title": "Fixed-width primitive integer types",
+      "description": "Count primitive integer types with a language-specified exact bit width across targets. Count both signs separately. Exclude pointer-sized types, truth types, aliases and library wrappers.",
+      "type": "object",
+      "properties": {
+        "value": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2147483647
+        }
+      },
+      "allOf": [
+        {
+          "$ref": "#/$defs/fact"
+        }
+      ]
+    },
+    "widest_fixed_integer_bits": {
+      "title": "Widest fixed-width primitive integer",
+      "description": "Maximum width in bits among the types counted by fixed_width_integer_count. Omit when the count is zero.",
+      "type": "object",
+      "properties": {
+        "value": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2147483647
+        }
+      },
+      "allOf": [
+        {
+          "$ref": "#/$defs/fact"
+        }
+      ]
+    },
+    "fixed_width_integers": {
+      "title": "Exact unsigned 32-bit storage",
+      "description": "How can a program request exactly 32 unsigned bits without padding? Include optional uint32_t and CPython 3.13.0 with ctypes. Storage width need not determine expression width.",
+      "type": "object",
+      "properties": {
+        "value": {
+          "type": "string",
+          "enum": [
+            "optional_typedef",
+            "primitive",
+            "library_wrapper",
+            "unavailable"
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "$ref": "#/$defs/fact"
+        }
+      ]
+    },
+    "arbitrary_precision_integers": {
+      "title": "Large integer storage",
+      "description": "How can nonnegative integer addition exceed every built-in fixed width? Count GMP 6.3.0 and num-bigint 0.4.6 as external options. Caller storage means the caller sizes the limbs. Growth is subject to resource limits.",
+      "type": "object",
+      "properties": {
+        "value": {
+          "type": "string",
+          "enum": [
+            "external_growing",
+            "library_caller_storage",
+            "builtin_growing"
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "$ref": "#/$defs/fact"
+        }
+      ]
+    },
+    "integer_overflow": {
+      "title": "Signed addition in development",
+      "description": "Runtime signed maximum plus one for int or i32, or 2^63 − 1 plus one for unbounded int. Exclude constant evaluation and explicit arithmetic methods. Use mach 8.30.0 without optimization, CPython 3.13.0 normally and Cargo 1.85.0 dev defaults.",
+      "type": "object",
+      "properties": {
+        "value": {
+          "type": "string",
+          "enum": [
+            "undefined_behavior",
+            "wrap",
+            "exact_growth",
+            "panic"
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "$ref": "#/$defs/fact"
+        }
+      ]
+    },
+    "integer_overflow_release": {
+      "title": "Signed addition in release",
+      "description": "Runtime signed maximum plus one for int or i32, or 2^63 − 1 plus one for unbounded int. Exclude constant evaluation and explicit arithmetic methods. Use mach 8.30.0 with optimization, CPython 3.13.0 with -O and Cargo 1.85.0 release defaults.",
+      "type": "object",
+      "properties": {
+        "value": {
+          "type": "string",
+          "enum": [
+            "undefined_behavior",
+            "wrap",
+            "exact_growth",
+            "panic"
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "$ref": "#/$defs/fact"
+        }
+      ]
+    },
+    "static_type_checking": {
+      "title": "Mandatory static type checks",
+      "description": "What must happen before executing a function with incompatible operand types? Check instantiated code only. A diagnostic need not stop translation. Ignore optional analyzers.",
+      "type": "object",
+      "properties": {
+        "value": {
+          "type": "string",
+          "enum": [
+            "diagnostic",
+            "rejection",
+            "not_required"
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "$ref": "#/$defs/fact"
+        }
+      ]
+    },
+    "local_type_inference": {
+      "title": "Local static type inference",
+      "description": "Can a local acquire a static type from its initializer alone, without a type query, annotation or optional checker?",
+      "type": "object",
+      "properties": {
+        "value": {
+          "type": "boolean"
+        }
+      },
+      "allOf": [
+        {
+          "$ref": "#/$defs/fact"
+        }
+      ]
+    },
+    "generic_functions": {
+      "title": "Function type parameters",
+      "description": "How is a type parameter shared by input and output checked? Selection among prewritten alternatives is not a parameter. Annotations need not enforce types at runtime.",
+      "type": "object",
+      "properties": {
+        "value": {
+          "type": "string",
+          "enum": [
+            "no_type_parameter",
+            "at_instantiation",
+            "annotations",
+            "against_bounds"
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "$ref": "#/$defs/fact"
+        }
+      ]
+    },
+    "records": {
+      "title": "Assignment of named-field records",
+      "description": "Assign an ordinary user-defined aggregate with integer fields to another binding. Do not opt into copying or cloning. Copying the aggregate does not deep-copy pointees.",
+      "type": "object",
+      "properties": {
+        "value": {
+          "type": "string",
+          "enum": [
+            "value_copy",
+            "reference_alias",
+            "move"
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "$ref": "#/$defs/fact"
+        }
+      ]
+    },
+    "tagged_unions": {
+      "title": "Discriminated payload variants",
+      "description": "How is a closed set of alternative payloads represented? Manual tags need programmer coordination. Annotation unions rely on optional checks. Language variants associate the case with its payload, not necessarily a separate tag field.",
+      "type": "object",
+      "properties": {
+        "value": {
+          "type": "string",
+          "enum": [
+            "manual_tag",
+            "language_variants",
+            "annotation_union"
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "$ref": "#/$defs/fact"
+        }
+      ]
+    },
+    "first_class_functions": {
+      "title": "Passable function values",
+      "description": "Can a variable store a callable that can be passed as an argument and invoked? Function pointers count. Capture is separate.",
+      "type": "object",
+      "properties": {
+        "value": {
+          "type": "boolean"
+        }
+      },
+      "allOf": [
+        {
+          "$ref": "#/$defs/fact"
+        }
+      ]
+    },
+    "capturing_closures": {
+      "title": "Capturing enclosing locals",
+      "description": "How can a callable implicitly carry enclosing local state? A plain function pointer has no environment. A shared cell survives the call. Borrowed captures must remain valid.",
+      "type": "object",
+      "properties": {
+        "value": {
+          "type": "string",
+          "enum": [
+            "no_capture",
+            "shared_cell",
+            "borrow_or_value"
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "$ref": "#/$defs/fact"
+        }
+      ]
+    },
+    "automatic_reclamation": {
+      "title": "Heap reclamation",
+      "description": "What normally governs release of a malloc or allocator block, a CPython 3.13.0 list or a Rust 1.85.0 owned String buffer? Manual release includes scheduled explicit cleanup. Exclude leaks and abnormal termination.",
+      "type": "object",
+      "properties": {
+        "value": {
+          "type": "string",
+          "enum": [
+            "manual_release",
+            "runtime_collection",
+            "owner_drop"
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "$ref": "#/$defs/fact"
+        }
+      ]
+    },
+    "garbage_collection": {
+      "title": "Default garbage collection",
+      "description": "Does the default runtime reclaim ordinary heap objects using reference counts or reachability? Include CPython 3.13.0 with default GC settings. Exclude opt-in smart pointers, ownership drops and external collectors.",
+      "type": "object",
+      "properties": {
+        "value": {
+          "type": "boolean"
+        }
+      },
+      "allOf": [
+        {
+          "$ref": "#/$defs/fact"
+        }
+      ]
+    },
+    "gc_mechanism": {
+      "title": "Default collector mechanism",
+      "description": "How does the default runtime collect ordinary heap objects? For CPython 3.13.0 use the GIL build with cyclic collection enabled. No collection deadline or recovery of all cycles is implied.",
+      "type": "object",
+      "properties": {
+        "value": {
+          "type": "string",
+          "enum": [
+            "none",
+            "reference_counting_with_cycle_detection",
+            "tracing",
+            "reference_counting"
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "$ref": "#/$defs/fact"
+        }
+      ]
+    },
+    "borrow_checker": {
+      "title": "Static borrow checking",
+      "description": "Does a built-in lifetime check reject using a borrow after its local referent expires? Keeping objects alive at runtime and optional diagnostics do not count.",
+      "type": "object",
+      "properties": {
+        "value": {
+          "type": "boolean"
+        }
+      },
+      "allOf": [
+        {
+          "$ref": "#/$defs/fact"
+        }
+      ]
+    },
+    "explicit_lifetimes": {
+      "title": "Named lifetime parameters",
+      "description": "Can a function signature declare a lifetime parameter tying the validity of a returned reference to an input? Storage duration specifiers do not count.",
+      "type": "object",
+      "properties": {
+        "value": {
+          "type": "boolean"
+        }
+      },
+      "allOf": [
+        {
+          "$ref": "#/$defs/fact"
+        }
+      ]
+    },
+    "array_bounds_checks": {
+      "title": "Out-of-bounds read in development",
+      "description": "Read at a runtime index equal to length on a fixed array or CPython 3.13.0 list. Exclude raw pointer operations and constant indices. Use trap-capable mach 8.30.0 without optimization, normal CPython and Cargo 1.85.0 dev defaults.",
+      "type": "object",
+      "properties": {
+        "value": {
+          "type": "string",
+          "enum": [
+            "undefined_behavior",
+            "trap",
+            "index_error",
+            "panic",
+            "unchecked"
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "$ref": "#/$defs/fact"
+        }
+      ]
+    },
+    "array_bounds_checks_release": {
+      "title": "Out-of-bounds read in release",
+      "description": "Read at a runtime index equal to length on a fixed array or CPython 3.13.0 list. Exclude raw pointer operations and constant indices. Use mach 8.30.0 with optimization and default checks, CPython -O and Cargo 1.85.0 release defaults. Unchecked means no inserted check, not a defined read.",
+      "type": "object",
+      "properties": {
+        "value": {
+          "type": "string",
+          "enum": [
+            "undefined_behavior",
+            "unchecked",
+            "index_error",
+            "panic",
+            "trap"
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "$ref": "#/$defs/fact"
+        }
+      ]
+    },
+    "raw_pointers": {
+      "title": "Typed address dereference",
+      "description": "How can code read through a typed raw address? Direct means no unsafe context is required. Library access uses ctypes on CPython 3.13.0. The caller remains responsible for validity.",
+      "type": "object",
+      "properties": {
+        "value": {
+          "type": "string",
+          "enum": [
+            "direct",
+            "library",
+            "unsafe_context"
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "$ref": "#/$defs/fact"
+        }
+      ]
+    },
+    "explicit_deallocation": {
+      "title": "Explicit storage release",
+      "description": "How can code explicitly release storage before scope exit? Match the original allocation family. Closing an anonymous mmap on CPython 3.13.0 releases a mapping, not the Python object.",
+      "type": "object",
+      "properties": {
+        "value": {
+          "type": "string",
+          "enum": [
+            "free",
+            "allocator_and_count",
+            "mapping_close",
+            "unsafe_pointer_and_layout"
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "$ref": "#/$defs/fact"
+        }
+      ]
+    },
+    "scope_cleanup": {
+      "title": "Lexical cleanup on return",
+      "description": "Which facility schedules user cleanup on normal block exit and early return? Exclude manual calls at each return, process shutdown and abort.",
+      "type": "object",
+      "properties": {
+        "value": {
+          "type": "string",
+          "enum": [
+            "no_block_hook",
+            "deferred_block",
+            "context_manager",
+            "drop_guard"
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "$ref": "#/$defs/fact"
+        }
+      ]
+    },
+    "recoverable_errors": {
+      "title": "Failure to open a file",
+      "description": "How does opening a missing file for reading report failure? Compare fopen, mach std 11.20.0 filesystem.open, CPython 3.13.0 open and Rust 1.85.0 File::open. A result carries a tagged success or error.",
+      "type": "object",
+      "properties": {
+        "value": {
+          "type": "string",
+          "enum": [
+            "null_pointer",
+            "result",
+            "exception"
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "$ref": "#/$defs/fact"
+        }
+      ]
+    },
+    "result_propagation": {
+      "title": "Result propagation",
+      "description": "For a standard tagged result, how can a compatible caller extract success or return early with the error? Omit for other failure channels.",
+      "type": "object",
+      "properties": {
+        "value": {
+          "type": "string",
+          "enum": [
+            "explicit_branch",
+            "propagation_operator"
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "$ref": "#/$defs/fact"
+        }
+      ]
+    },
+    "exceptions": {
+      "title": "Catchable exceptions",
+      "description": "Does the language support raising exceptions to typed handlers in callers for recoverable errors? Exclude panic interception, signals and nonlocal jumps.",
+      "type": "object",
+      "properties": {
+        "value": {
+          "type": "boolean"
+        }
+      },
+      "allOf": [
+        {
+          "$ref": "#/$defs/fact"
+        }
+      ]
+    },
+    "pattern_matching": {
+      "title": "Structural pattern binding",
+      "description": "What can a branch test do with a payload? A guard permits a later field read. A binding pattern introduces names for matched components.",
+      "type": "object",
+      "properties": {
+        "value": {
+          "type": "string",
+          "enum": [
+            "value_switch",
+            "case_guard",
+            "binding_pattern"
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "$ref": "#/$defs/fact"
+        }
+      ]
+    },
+    "compile_time_evaluation": {
+      "title": "Required evaluation of user functions",
+      "description": "Can a user-defined function call initialize a required translation-time integer constant? Exclude optimization and runtime module initialization, including CPython 3.13.0 bytecode calls.",
+      "type": "object",
+      "properties": {
+        "value": {
+          "type": "boolean"
+        }
+      },
+      "allOf": [
+        {
+          "$ref": "#/$defs/fact"
+        }
+      ]
+    },
+    "compile_time_metaprogramming": {
+      "title": "Compile-time metaprogramming",
+      "description": "Can source-level facilities generate code during translation by macro expansion or compile-time iteration? Count preprocessing. Exclude runtime decorators, external generators and simple constant folding.",
+      "type": "object",
+      "properties": {
+        "value": {
+          "type": "boolean"
+        }
+      },
+      "allOf": [
+        {
+          "$ref": "#/$defs/fact"
+        }
+      ]
+    },
+    "macro_system": {
+      "title": "User-defined syntax macros",
+      "description": "What mechanism can users define to expand invocations during translation? Compiler intrinsics, reflection loops and runtime decorators are not user-defined macros.",
+      "type": "object",
+      "properties": {
+        "value": {
+          "type": "string",
+          "enum": [
+            "preprocessor",
+            "none",
+            "declarative_and_procedural",
+            "declarative",
+            "procedural"
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "$ref": "#/$defs/fact"
+        }
+      ]
+    },
+    "conditional_compilation": {
+      "title": "Conditional compilation",
+      "description": "Is there a dedicated directive, attribute or compile-time branch for excluding declarations based on build settings? Exclude ordinary conditionals and optimizer elimination.",
+      "type": "object",
+      "properties": {
+        "value": {
+          "type": "boolean"
+        }
+      },
+      "allOf": [
+        {
+          "$ref": "#/$defs/fact"
+        }
+      ]
+    },
+    "compile_time_parameters": {
+      "title": "Compile-time integer parameters",
+      "description": "Can a function declare an integer value parameter whose argument must be a compile-time constant? Exclude macro arguments and type parameters.",
+      "type": "object",
+      "properties": {
+        "value": {
+          "type": "boolean"
+        }
+      },
+      "allOf": [
+        {
+          "$ref": "#/$defs/fact"
+        }
+      ]
+    },
+    "compile_time_diagnostics": {
+      "title": "Explicit translation diagnostic",
+      "description": "Can source request a translation diagnostic with a custom message on a selected build path? This need not stop translation. Runtime assertion errors do not count.",
+      "type": "object",
+      "properties": {
+        "value": {
+          "type": "boolean"
+        }
+      },
+      "allOf": [
+        {
+          "$ref": "#/$defs/fact"
+        }
+      ]
+    },
+    "compile_time_size_of": {
+      "title": "Constant storage size query",
+      "description": "Can the storage size of a complete, statically sized integer type be queried in a required constant expression? Exclude runtime object sizes.",
+      "type": "object",
+      "properties": {
+        "value": {
+          "type": "boolean"
+        }
+      },
+      "allOf": [
+        {
+          "$ref": "#/$defs/fact"
+        }
+      ]
+    },
+    "compile_time_alignment": {
+      "title": "Constant alignment query",
+      "description": "Can the alignment requirement of an integer type be queried in a required constant expression? Exclude runtime queries.",
+      "type": "object",
+      "properties": {
+        "value": {
+          "type": "boolean"
+        }
+      },
+      "allOf": [
+        {
+          "$ref": "#/$defs/fact"
+        }
+      ]
+    },
+    "compile_time_field_iteration": {
+      "title": "Compile-time field iteration",
+      "description": "What can generate per-field code for a record without restating fields? A derive macro receives the declaration as syntax, not general type reflection. Exclude runtime introspection.",
+      "type": "object",
+      "properties": {
+        "value": {
+          "type": "string",
+          "enum": [
+            "none",
+            "type_reflection",
+            "derive_syntax"
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "$ref": "#/$defs/fact"
+        }
+      ]
+    },
+    "threads": {
+      "title": "Start and join threads",
+      "description": "Does the standard library provide thread creation and join on a supported target? Count optional C11 threads.h. For mach std 11.20.0 on Linux use a static executable without libc. For CPython 3.13.0 use threading.",
+      "type": "object",
+      "properties": {
+        "value": {
+          "type": "string",
+          "enum": [
+            "optional_library",
+            "standard_library"
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "$ref": "#/$defs/fact"
+        }
+      ]
+    },
+    "thread_execution": {
+      "title": "Thread execution model",
+      "description": "What does the thread facility specify on the threads baseline? Distinguish abstract C11 threads, native OS threads and CPython 3.13.0 bytecode serialized by the GIL in one interpreter. This does not promise parallel speedup.",
+      "type": "object",
+      "properties": {
+        "value": {
+          "type": "string",
+          "enum": [
+            "abstract_threads",
+            "native_threads",
+            "gil_serialized_bytecode"
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "$ref": "#/$defs/fact"
+        }
+      ]
+    },
+    "mutexes": {
+      "title": "Mutex release",
+      "description": "How is a blocking lock released? Use optional C11 plain mutexes, mach std 11.20.0 Mutex, CPython 3.13.0 threading.Lock and Rust 1.85.0 std Mutex. Explicit unlock alone makes no ownership claim.",
+      "type": "object",
+      "properties": {
+        "value": {
+          "type": "string",
+          "enum": [
+            "owner_unlock",
+            "explicit_unlock",
+            "any_thread_release",
+            "guard_drop"
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "$ref": "#/$defs/fact"
+        }
+      ]
+    },
+    "async_await": {
+      "title": "Async suspension syntax",
+      "description": "Can an asynchronous function suspend on an await expression? Executor availability and blocking joins are separate.",
+      "type": "object",
+      "properties": {
+        "value": {
+          "type": "boolean"
+        }
+      },
+      "allOf": [
+        {
+          "$ref": "#/$defs/fact"
+        }
+      ]
+    },
+    "dynamic_arrays": {
+      "title": "Resizable contiguous storage",
+      "description": "How does a contiguous sequence grow on append? Manual resizing requires caller bookkeeping. Distinguish inline integer elements from the array of references in CPython 3.13.0 list.",
+      "type": "object",
+      "properties": {
+        "value": {
+          "type": "string",
+          "enum": [
+            "manual_reallocation",
+            "inline_elements",
+            "object_references"
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "$ref": "#/$defs/fact"
+        }
+      ]
+    },
+    "hash_maps": {
+      "title": "Hash-based associative containers",
+      "description": "Where is a ready-to-use hash table with key equality supplied? Count CPython 3.13.0 dict, not arbitrary mapping protocols or comparison search.",
+      "type": "object",
+      "properties": {
+        "value": {
+          "type": "string",
+          "enum": [
+            "not_standard",
+            "standard_library",
+            "builtin"
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "$ref": "#/$defs/fact"
+        }
+      ]
+    },
+    "missing_hash_key": {
+      "title": "Absent hash key",
+      "description": "What does lookup of a valid missing key produce? Use standard map get or plain dict subscription in CPython 3.13.0. Omit where no such map exists.",
+      "type": "object",
+      "properties": {
+        "value": {
+          "type": "string",
+          "enum": [
+            "empty_option",
+            "key_error"
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "$ref": "#/$defs/fact"
+        }
+      ]
+    },
+    "unicode_text": {
+      "title": "UTF-8 decoding",
+      "description": "Which interface decodes UTF-8 into code points or validated text? Locale conversion requires a UTF-8 locale and __STDC_UTF_32__ for C11 mbrtoc32.",
+      "type": "object",
+      "properties": {
+        "value": {
+          "type": "string",
+          "enum": [
+            "locale_utf32",
+            "single_code_point",
+            "unicode_string",
+            "validated_slice"
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "$ref": "#/$defs/fact"
+        }
+      ]
+    },
+    "invalid_utf8": {
+      "title": "Invalid UTF-8",
+      "description": "How is a standalone invalid leading byte reported? Use mbrtoc32 in a UTF-8 locale, std 11.20.0 utf8.decode, strict bytes.decode or std 1.85.0 str::from_utf8. Exclude incomplete sequences.",
+      "type": "object",
+      "properties": {
+        "value": {
+          "type": "string",
+          "enum": [
+            "minus_one_eilseq",
+            "zero_with_replacement",
+            "unicode_decode_error",
+            "error_result"
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "$ref": "#/$defs/fact"
+        }
+      ]
+    },
+    "c_abi_calls": {
+      "title": "Calling external C functions",
+      "description": "How is an ordinary external C function called with a matching signature and platform ABI? Use unqualified foreign declarations or CPython 3.13.0 ctypes.CDLL on Linux with glibc. The caller must match layouts.",
+      "type": "object",
+      "properties": {
+        "value": {
+          "type": "string",
+          "enum": [
+            "direct_declaration",
+            "library_loader",
+            "unsafe_call"
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "$ref": "#/$defs/fact"
+        }
+      ]
+    },
+    "unit_testing": {
+      "title": "Test discovery and execution",
+      "description": "How are marked tests discovered and run by a standard facility or reference toolchain? Count naming conventions, attributes and test declarations. Assertions alone do not qualify.",
+      "type": "object",
+      "properties": {
+        "value": {
+          "type": "string",
+          "enum": [
+            "not_standard",
+            "test_declaration",
+            "library_discovery",
+            "test_attribute"
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "$ref": "#/$defs/fact"
+        }
+      ]
+    }
+  }
+}

@@ -1,5 +1,12 @@
 {
-  "schema": 1,
+  "schema": 2,
+  "signature": {
+    "input": "u32",
+    "output": "none",
+    "result": "u64",
+    "capacity": "none",
+    "reset": "none"
+  },
   "name": "Sum of unsigned integers",
   "kind": "task",
   "categories": [
