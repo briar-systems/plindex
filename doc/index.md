@@ -2,6 +2,7 @@
 
 PLI is a reference for investigating languages. Every rank must be traceable to individual measurements. A claim should survive inspection without access to plindex.dev. This repository owns the public facts, input definitions, contracts, sources and rules. [The runner](https://github.com/briar-systems/plindex-runner) owns the measurement protocol. The website reads published snapshots. It never chooses the winners.
 
+- [Design decisions for the combined index and runner](direction.md) (planned, not yet implemented)
 - [Directory layout and contributions](layout.md)
 - [Language evidence and kernel identity](catalog.md)
 - [Typed language facts](features.md)
