@@ -63,4 +63,4 @@ Still to specify: exact arithmetic, rounding, ties, treatment of participants wi
 
 ## Before implementation
 
-Qualify persistent batches against independent clocks and counters, including JIT phase changes, result validation and compiler elimination. Design reproducible provisioning for obscure toolchains without putting installation, network access or source compilation inside a runtime measurement. Only then migrate discovery, the CLI and the site's pinned data dependency together. No deployment or publishable ranking follows from local experiments.
+The [local measurement trials](measurement-trials.md) support persistent same-language workers, not a qualified ranking. Verify repeated work and timing precision on controlled hardware, including variation across fresh JIT processes. Design reproducible provisioning for obscure toolchains without putting installation, network access or source compilation inside a runtime measurement. Only then migrate discovery, the CLI and the site's pinned data dependency together. No deployment or publishable ranking follows from local experiments.
